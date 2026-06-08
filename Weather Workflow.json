@@ -1,0 +1,107 @@
+{
+  "name": "Weather Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3ab0c699-13ef-46ea-b135-456195a503c0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "cityName": "Hyderabad,IN"
+      },
+      "type": "n8n-nodes-base.openWeatherMap",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4471c57f-b4b2-4edd-b009-e386837f3f5c",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "d4PO22FpvGFF2ti9",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "Anusha.dronamraju14@gmail.com",
+        "subject": "Weather",
+        "emailType": "text",
+        "message": "=The weather for today is  {{ $json.main.temp }}\n{{ $json.main.temp_min }}\n{{ $json.main.feels_like }}\n{{ $json.main.temp_max }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "b9964b92-490a-4dbf-bc51-285509cc70ee",
+      "name": "Send a message",
+      "webhookId": "087af684-b065-484b-b394-6993681cb8f9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "oQZqYiwM1PbjOdxZ",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "OpenWeatherMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "e0927a28-c17f-4d4e-a64e-a24a5c7820e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9cd0101ec15767c7ab99d2742e29bbfe8bb5ba66ef7716c411671137b5d6eb5c"
+  },
+  "id": "Nnq99s5Zi2SGHd7y",
+  "tags": []
+}
